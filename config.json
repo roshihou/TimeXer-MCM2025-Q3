@@ -1,0 +1,63 @@
+{
+  "source_root": "data/source",
+  "study_start": "2009-01-01",
+  "validation_start": "2017-01-01",
+  "test_start": "2019-02-01",
+  "test_end": "2021-08-01",
+  "exogenous_mode": "lagged_anchors",
+  "exogenous": [
+    {
+      "name": "gdp_current",
+      "file": "GDP_Current._interpolated.xlsx",
+      "date_column": "Date",
+      "value_column": "Linear Interpolation",
+      "anchor_every_months": 3,
+      "lag_months": 4
+    },
+    {
+      "name": "internet_users",
+      "file": "International_users_US_interpolated.xlsx",
+      "date_column": "Date",
+      "value_column": "Linear Interpolation",
+      "anchor_every_months": 12,
+      "lag_months": 12
+    },
+    {
+      "name": "education_expense",
+      "file": "Education_Expense_family_interpolated_data.xlsx",
+      "date_column": "Date",
+      "value_column": "Linear Interpolation",
+      "anchor_every_months": 12,
+      "lag_months": 12
+    },
+    {
+      "name": "unemployment_rate_fred",
+      "file": "data/fred_unrate_2008_2021.csv",
+      "relative_to": "project",
+      "date_column": "observation_date",
+      "value_column": "UNRATE",
+      "anchor_every_months": 1,
+      "lag_months": 1
+    }
+  ],
+  "seq_len": 12,
+  "patch_len": 3,
+  "pred_len": 1,
+  "d_model": 32,
+  "d_ff": 64,
+  "n_heads": 4,
+  "e_layers": 2,
+  "dropout": 0.1,
+  "use_norm": true,
+  "learning_rate": 0.001,
+  "batch_size": 16,
+  "max_epochs": 100,
+  "patience": 15,
+  "seeds": [
+    2021,
+    15,
+    42,
+    77,
+    123
+  ]
+}
