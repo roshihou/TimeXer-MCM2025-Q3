@@ -48,13 +48,15 @@ For month $t$, the inputs span months $t-12$ through $t-1$, and the supervised t
 
 ```mermaid
 flowchart TD
-    Counts[Monthly VCDB incident counts] --> Align[Release-lag adjustment and temporal alignment]
-    Covariates[Mixed-frequency covariate histories] --> Align
-    Align --> Windows[Sliding-window construction]
-    Windows --> Model[Official TimeXer model]
-    Model --> Fit[Training and validation]
-    Fit --> Forecast[Rolling one-step-ahead forecasts]
-    Forecast --> Evaluate[Multi-seed evaluation and diagnostics]
+    A["VCDB<br/>Monthly Counts"] --> C["Temporal Alignment<br/>Release Lags"]
+    B["Mixed-Frequency<br/>Covariates"] --> C
+    C --> D["Training-Only<br/>Standardization"]
+    D --> E["Sliding Windows"]
+    E --> F["Official TimeXer"]
+    F --> G["Training and<br/>Validation"]
+    G --> H["Rolling One-Step<br/>Forecasting"]
+    H --> I["Multi-Seed<br/>Evaluation"]
+    I --> J["Benchmark<br/>Comparison"]
 ```
 
 ## Model Configuration
